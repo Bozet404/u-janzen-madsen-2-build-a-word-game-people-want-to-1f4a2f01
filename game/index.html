@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterfall — Catch the rain. Spell the storm.</title>
+<meta name="description" content="Letterfall: letters rain down in five columns. Type or tap to catch them, spell real words before they splash, and ride the combo to the top of the storm.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="game-panel" class="panel">
+  <header class="topbar">
+    <div class="brand">LETTER<span>FALL</span></div>
+    <div class="top-actions">
+      <button id="btn-mute" type="button" data-muted="false">Sound: on</button>
+      <button id="btn-pause" type="button">Pause</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="Scoreboard">
+    <div class="stat"><span class="stat-label">Score</span><span id="hud-score" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Best</span><span id="hud-best" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">Level</span><span id="hud-level" class="stat-value">1</span></div>
+    <div class="stat"><span class="stat-label">Combo</span><span id="hud-combo" class="stat-value">x1</span></div>
+    <div class="stat"><span class="stat-label">Hearts</span><span id="hud-hearts" class="stat-value hearts">♥♥♥</span></div>
+    <div class="stat"><span class="stat-label">Words</span><span id="hud-words" class="stat-value">0</span></div>
+  </section>
+
+  <div class="levelbar" aria-label="Progress to next level">
+    <div id="level-fill" class="level-fill" style="width: 0%"></div>
+  </div>
+  <p id="level-label" class="level-label">Level 1 — 0/5 words to next level</p>
+
+  <div id="freeze-banner" class="freeze-banner" hidden>❄ Frozen — rain paused for <span id="freeze-time">5.0</span>s</div>
+
+  <section id="rain-area" class="rain-area" aria-label="Falling letters"></section>
+
+  <p id="message" class="msg">Type a letter or click a tile to catch it. Spell words before they splash!</p>
+
+  <section class="tray-wrap" aria-label="Your word tray">
+    <div class="tray-head">
+      <span>Your tray</span>
+      <span id="tray-star" class="tray-star" hidden>★ star caught — next word scores double</span>
+    </div>
+    <div id="tray" class="tray"></div>
+    <div class="tray-actions">
+      <button id="btn-spell" type="button" class="primary" disabled>Spell word ⏎</button>
+      <button id="btn-clear" type="button" disabled>Clear ⎋</button>
+    </div>
+  </section>
+
+  <section class="found" aria-label="Words you spelled">
+    <span class="found-label">Words found:</span>
+    <span id="found-words" class="found-words"></span>
+  </section>
+
+  <div id="popups" class="popups" aria-hidden="true"></div>
+
+  <div id="screen-menu" class="overlay">
+    <div class="overlay-card">
+      <h1>LETTER<span>FALL</span></h1>
+      <p class="tagline">Catch the rain. Spell the storm.</p>
+      <p>Letters rain down in five columns. Catch them before they splash,
+      spell real words, and chain combos while the storm gets faster.</p>
+      <p class="best-line">Best score: <strong id="menu-best">0</strong></p>
+      <button id="btn-start" type="button" class="primary big">Start playing</button>
+      <button id="btn-howto" type="button">How to play</button>
+      <div id="howto-panel" class="howto" hidden>
+        <h2>How to play</h2>
+        <ul>
+          <li><strong>Catch:</strong> type a letter on your keyboard, or click a falling tile. The lowest matching tile is caught first.</li>
+          <li><strong>Spell:</strong> press Enter or the Spell button. Words need at least 3 letters and must be real words.</li>
+          <li><strong>Score:</strong> letter values × word length × combo multiplier. Longer words and rarer letters pay more.</li>
+          <li><strong>Combo:</strong> every valid word in a row raises the multiplier (up to x2). A bad word or a splash resets it.</li>
+          <li><strong>Hearts:</strong> a letter that reaches the bottom splashes and costs 1 heart. Lose all 3 and the game ends.</li>
+          <li><strong>Levels:</strong> every 5 words the rain falls 12% faster and spawns sooner.</li>
+          <li><strong>Twist:</strong> gold ★ tiles double the word they land in. Blue ❄ tiles freeze the rain for 5 seconds.</li>
+          <li><strong>Controls:</strong> letters to catch · Enter to spell · Backspace to release a letter · Esc to clear the tray · P to pause.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-pause" class="overlay" hidden>
+    <div class="overlay-card">
+      <h1>Paused</h1>
+      <p>The rain is waiting for you.</p>
+      <button id="btn-resume" type="button" class="primary big">Resume</button>
+    </div>
+  </div>
+
+  <div id="screen-over" class="overlay" hidden>
+    <div class="overlay-card">
+      <h1 id="over-title">Game over</h1>
+      <dl class="final-stats">
+        <div><dt>Score</dt><dd id="final-score">0</dd></div>
+        <div><dt>Words spelled</dt><dd id="final-words">0</dd></div>
+        <div><dt>Longest word</dt><dd id="final-longest">—</dd></div>
+        <div><dt>Best combo</dt><dd id="final-combo">0 words</dd></div>
+        <div><dt>Best score</dt><dd id="final-best">0</dd></div>
+      </dl>
+      <button id="btn-again" type="button" class="primary big">Play again</button>
+      <p class="hint">Tip: catch the lowest letters first, and save the ★ star for a long word.</p>
+    </div>
+  </div>
+</main>
+<script type="module" src="game.mjs"></script>
+</body>
+</html>
